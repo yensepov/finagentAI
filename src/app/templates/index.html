@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinAgent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="chat-shell">
+      <header class="chat-header">
+        <div class="brand">
+          <img class="brand-logo" src="/static/logo.png" alt="finagent.AI" />
+        </div>
+      </header>
+
+      <section id="chatPanel" class="tab-panel active" role="tabpanel">
+        <div class="chat-layout">
+          <section class="report-card">
+            <div class="report-header">ОПИУ</div>
+            <div class="report-meta">
+              <span class="report-label">Период</span>
+              <span id="opiuPeriod" class="report-value"></span>
+            </div>
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Наименование показателей</th>
+                  <th>Код</th>
+                  <th>Сумма</th>
+                </tr>
+              </thead>
+              <tbody id="opiuPreviewBody"></tbody>
+            </table>
+            <div class="report-actions">
+              <a id="opiuDownload" class="btn primary" href="#" download>Скачать ОПИУ</a>
+            </div>
+          </section>
+
+          <section class="report-card">
+            <div class="report-header">ДДС</div>
+            <div class="report-meta">
+              <span class="report-label">Период</span>
+              <span id="ddsPeriod" class="report-value"></span>
+            </div>
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Наименование показателей</th>
+                  <th>Код строки</th>
+                  <th>Сумма</th>
+                </tr>
+              </thead>
+              <tbody id="ddsPreviewBody"></tbody>
+            </table>
+            <div class="report-actions">
+              <a id="ddsDownload" class="btn primary" href="#" download>Скачать ДДС</a>
+            </div>
+          </section>
+
+          <section class="chat-card">
+            <main class="chat-main">
+              <div id="chatMessages" class="chat-messages"></div>
+            </main>
+
+            <div class="chat-footer">
+              <div id="attachments" class="attachments"></div>
+              <div class="chat-composer">
+                <input id="chatInput" class="chat-input" type="text" placeholder="Напишите сообщение" autocomplete="off" />
+                <div class="composer-actions">
+                  <div class="composer-left">
+                    <button id="attachBtn" class="icon-btn" type="button" aria-label="Прикрепить файл">+</button>
+                    <button id="voiceBtn" class="icon-btn mic-btn" type="button" aria-label="Голосовой ввод"></button>
+                    <span id="micLevel" class="mic-level" title="Уровень сигнала"></span>
+                  </div>
+                  <button id="sendBtn" class="btn primary send-btn" type="button" aria-label="Отправить сообщение"></button>
+                </div>
+              </div>
+              <button id="clearChatBtn" class="btn secondary" type="button">Очистить историю</button>
+              <input id="fileInput" class="hidden" type="file" accept=".xlsx,.xls,.pdf" multiple />
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        Демо-версия. Разработчик: yensepov@gmail.com
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
